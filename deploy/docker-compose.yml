@@ -1,0 +1,32 @@
+services:
+  backoffice-backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      network: host
+    container_name: backoffice-backend
+    ports:
+      - "9501:9501"
+      - "9502:9502"
+    restart: always
+    networks:
+      - backoffice-backend-net
+
+  mongodb-backoffice:
+    container_name: mongodb-backoffice
+    image: mongo:latest
+    command: --auth
+    volumes:
+      - mongodb-backoffice_data:/data/db
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: adminpass
+    networks:
+      - backoffice-backend-net
+
+volumes:
+  mongodb-backoffice_data:
+
+networks:
+  backoffice-backend-net:

@@ -1,0 +1,60 @@
+.git/
+.github/
+.phpintel/
+/docker
+
+# Ignore node_modules directory
+app/node_modules
+
+# Ignore vendor directory
+app/vendor
+
+# Ignore IDE files
+.DS_Store
+/.idea/
+/.vscode/
+
+# Ignore environment variable files
+app/.env
+app/.env.*
+!app/.env.example
+
+# Ignore cache, configuration and temporary files
+app/storage/*
+!app/storage/
+
+app/runtime/
+app/*.cache
+app/*.patch
+app/.settings/
+
+# Ignore swap files
+app/*.swp
+
+# Ignore backup files
+app/*.bak
+app/*.tmp
+
+# Ignore PHPUnit files
+app/.phpunit*
+
+# Ignore test coverage results
+app/coverage/
+
+# Ignore build artifacts
+app/.buildpath
+app/.project
+app/build
+app/builds
+app/public/hot
+app/public/storage
+app/public/build
+app/Dockerfile
+app/docker-compose.yml
+app/makefile
+
+# Ignore compiled classes
+app/.php_cs.cache
+
+# Ignore custom logs or debug output
+app/debug.log

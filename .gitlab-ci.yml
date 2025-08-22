@@ -1,0 +1,24 @@
+image: debian:latest
+
+stages:
+  - deploy
+
+variables:
+  DOCKER_COMPOSE_PATH: "/home/manu/backoffice/back/dev"
+
+before_script:
+  - apt-get update -y && apt-get install -y openssh-client
+  - mkdir -p ~/.ssh
+  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa_gitlab_ci
+  - chmod 600 ~/.ssh/id_rsa_gitlab_ci
+  - ssh-keyscan -H $SSH_HOST >> ~/.ssh/known_hosts
+
+deploy:
+  stage: deploy
+  script:
+    - ssh -i ~/.ssh/id_rsa_gitlab_ci -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "cd $DOCKER_COMPOSE_PATH && git pull origin dev"
+    - ssh -i ~/.ssh/id_rsa_gitlab_ci -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "cd $DOCKER_COMPOSE_PATH && make down"
+    - ssh -i ~/.ssh/id_rsa_gitlab_ci -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "cd $DOCKER_COMPOSE_PATH && make up"
+  only:
+    - dev
+    - push
